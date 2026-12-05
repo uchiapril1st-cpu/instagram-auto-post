@@ -1,0 +1,22 @@
+name: USCPA Instagram daily (9:15 JST)
+on:
+  schedule:
+    - cron: "15 0 * * *"   # UTC。日本時間 9:15
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "投稿する日付 YYYY-MM-DD(空なら今日)"
+        required: false
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: カルーセル投稿
+        env:
+          IG_TOKEN: ${{ secrets.USCPA_TOKEN }}
+          POST_DATE: ${{ github.event.inputs.date }}
+          BRANCH: ${{ github.ref_name }}
+        run: python3 scripts/post_carousel.py uscpa
