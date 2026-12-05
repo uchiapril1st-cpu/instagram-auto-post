@@ -7,6 +7,7 @@ jobs:
   refresh:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix: { name: [HSP_TOKEN, USCPA_TOKEN] }
     steps:
       - uses: actions/checkout@v4
@@ -19,5 +20,6 @@ jobs:
           GH_TOKEN: ${{ secrets.GH_PAT }}
           NEW: ${{ steps.r.outputs.token }}
         run: |
+          if [ -z "$NEW" ]; then echo "書き戻し不要"; exit 0; fi
           if [ -z "$GH_TOKEN" ]; then echo "GH_PATなし: 延長だけ実施(期限は延びない場合あり)"; exit 0; fi
           gh secret set ${{ matrix.name }} --body "$NEW" --repo "$GITHUB_REPOSITORY"
