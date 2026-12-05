@@ -1,6 +1,17 @@
-"""長期トークン(60日)を延長して表示せずに返す。GitHub SecretsへはGH_PATがある時だけ書き戻す(workflow側)。"""
+"""Instagramログインの長期トークン(60日)を延長して表示せずに返す。GitHub SecretsへはGH_PATがある時だけ書き戻す(workflow側)。
+Facebookページのトークン(無期限)や、まだ空のSecretは延長不要なので何もしないで終わる。"""
 import os, json, sys, urllib.request, urllib.parse
-q = urllib.parse.urlencode({"grant_type": "ig_refresh_token", "access_token": os.environ["IG_TOKEN"]})
+tok = os.environ.get("IG_TOKEN", "")
+if not tok:
+    print("Secretが空なので何もしません"); sys.exit(0)
+try:
+    q = urllib.parse.urlencode({"fields": "instagram_business_account", "access_token": tok})
+    with urllib.request.urlopen("https://graph.facebook.com/v21.0/me?" + q, timeout=60) as r:
+        if json.load(r).get("instagram_business_account"):
+            print("Facebookページのトークン(無期限)なので延長不要"); sys.exit(0)
+except urllib.error.HTTPError:
+    pass
+q = urllib.parse.urlencode({"grant_type": "ig_refresh_token", "access_token": tok})
 try:
     with urllib.request.urlopen("https://graph.instagram.com/refresh_access_token?" + q, timeout=60) as r:
         d = json.load(r)
