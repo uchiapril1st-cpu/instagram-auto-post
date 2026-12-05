@@ -1,8 +1,11 @@
 """images/daily/<今日(JST)>/<account>/ のJPG(最大5枚)をInstagramにカルーセル投稿する。
-caption.txt があれば本文に使う。画像・本文はこのスクリプトでは作らない。"""
+caption.txt があれば本文に使う。画像・本文はこのスクリプトでは作らない。
+トークンは2種類どちらでも動く:
+ - Facebookページのトークン(ページにInstagramをつないだもの・無期限) → graph.facebook.com
+ - Instagramログインの長期トークン(60日) → graph.instagram.com"""
 import os, sys, json, time, datetime, urllib.request, urllib.parse
 
-API = "https://graph.instagram.com/v21.0"
+API = "https://graph.facebook.com/v21.0"
 account = sys.argv[1]                      # hsp / uscpa
 token = os.environ["IG_TOKEN"]
 repo = os.environ["GITHUB_REPOSITORY"]    # owner/repo
@@ -19,6 +22,8 @@ def call(method, path, **params):
         with urllib.request.urlopen(req, timeout=60) as r:
             return json.load(r)
     except urllib.error.HTTPError as e:
+        if path == "me" and API.endswith("facebook.com/v21.0"):
+            return None
         sys.exit(f"API error {e.code}: {e.read().decode()[:500]}")
 
 if not os.path.isdir(folder):
@@ -30,9 +35,15 @@ caption = open(f"{folder}/caption.txt", encoding="utf-8").read().strip() if os.p
 if caption.count("#") > 5:
     sys.exit("ハッシュタグが5個を超えています")
 
-me = call("GET", "me", fields="user_id,username")
-uid = me.get("user_id") or me["id"]
-print("account:", me.get("username"), "/", day, "/", files)
+me = call("GET", "me", fields="instagram_business_account{id,username}")
+if me and me.get("instagram_business_account"):
+    ig = me["instagram_business_account"]
+    uid, uname = ig["id"], ig.get("username")
+else:
+    API = "https://graph.instagram.com/v21.0"
+    me = call("GET", "me", fields="user_id,username")
+    uid, uname = me.get("user_id") or me["id"], me.get("username")
+print("account:", uname, "/", day, "/", files)
 
 children = []
 for f in files:
