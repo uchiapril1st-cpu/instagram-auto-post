@@ -39,7 +39,7 @@ Metaはこの翌日以降だけを担当。Claudeが足したらここを更新�
 | X @daily_part1(Part1) | 2027/1/15 |
 | Instagram toeic_paraphrase(言い換え) | 12/31 20:00 |
 | YouTube Before USCPA | 12/31 |
-| YouTube 毎日TOEIC Part1 ショート | 12/6 12:00(12/31分まで動画は作成済み。Claudeが毎晩追加する。Metaは入れない) |
+| YouTube 毎日TOEIC Part1 ショート | 12/16 12:00(12/31分まで動画は作成済み。Claudeが毎晩追加する。Metaは入れない) |
 | TikTok @toeic_iikae_sokkuri | 12/21(残り12/31分は作成済み。30件上限のためClaudeが空き次第追加。Metaは入れない) |
 | YouTube 繊細さん @sensai_ikiyasusa | 12/12(別スレッドが12/31まで作成中) |
 
