@@ -1,0 +1,24 @@
+name: SNS自動点検(毎朝 6:23 JST)
+on:
+  schedule:
+    - cron: "23 21 * * *"   # UTC。日本時間 6:23
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 点検
+        id: c
+        run: python3 scripts/sns_check.py
+        continue-on-error: true
+      - name: 結果をまとめに表示
+        run: cat sns_check_result.md >> "$GITHUB_STEP_SUMMARY"
+      - name: 問題がある時だけIssueで知らせる
+        if: steps.c.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh issue create --title "⚠️ SNS点検 $(TZ=Asia/Tokyo date +%m/%d)" --body-file sns_check_result.md
