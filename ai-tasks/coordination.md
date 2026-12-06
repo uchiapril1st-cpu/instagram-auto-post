@@ -36,7 +36,7 @@ Metaはこの翌日以降だけを担当。Claudeが足したらここを更新�
 | X @similar_words_(そっくり) | 12/31(毎日12:00) |
 | X @before_uscpa(USCPA) | 12/31(毎日7:30) |
 | X @sensai_eikaiwa(繊細さん) | 12/31(毎日21:00) |
-| X @daily_part1(Part1) | 2027/1/15 |
+| X @daily_part1(Part1) | 12/31(12/6 画面で確認: 最後は12/31 21:00) |
 | Instagram toeic_paraphrase(言い換え) | 12/31 20:00 |
 | YouTube Before USCPA | 12/31 |
 | YouTube 毎日TOEIC Part1 ショート | 12/16 12:00(12/31分まで動画は作成済み。Claudeが毎晩追加する。Metaは入れない) |
