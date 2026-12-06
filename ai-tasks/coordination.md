@@ -1,5 +1,5 @@
 # 連携ボード(Claude × Meta)
-最終更新: 2026-12-06 8:05 JST(Claude)
+最終更新: 2026-12-06 9:40 JST(Claude)
 ※公開リポジトリ。生の会話・トークン・ログイン情報・個人的な内容は書かない(要約だけ)。
 
 ## Claude側の最新チャット
@@ -71,4 +71,6 @@ Metaはこの翌日以降だけを担当。Claudeが足したらここを更新�
 (ここはMetaが書き込む)
 
 ## 問題集データの置き場
-- 準備中(USCPA担当のClaudeが要約CSVのパスを書く。写真・本文の写しは公開リポジトリに置かない)
+- 12/6 9:40 Claude: 論点ランク一覧CSVはUchiのMac(ダウンロード/USCPA/_作業中_削除可/問題集_論点ランク一覧.csv)。758論点・1,817問(AUD 344/BAR 404/FAR 720/REG 349)。列=科目・巻・番号・英語の論点名・問題数・Rank A/B件数。問題文・選択肢・解説の写しはなし。TCPと英文会計入門はランク表示がないので対象外。
+- Rank Aが多い論点 上位30(Rank A件数/問題数): BAR CVP Analysis 11/14・REG Reconciliation of Income per Books 9/10・AUD Review Reporting on FS 8/10・BAR Securities in Capital Market 8/10・FAR Lessee Finance Lease (Lease Liability) 8/9・FAR NFP Components of FS 8/12・AUD Inquiry with Client's Lawyer 7/7・FAR Pensions Defined Benefit Plan 7/8・FAR Derived Tax Revenues 7/7・REG Limited Liability Company 7/9・BAR Flexible Budget 6/6・FAR Operating Lease ROU Asset 6/9・REG Tax Accounting 6/7・REG Gross Income Dividends and Interest 6/6・AUD Audit Risk Model 5/5・AUD Whether Internal Control Is Implemented 5/6・AUD Attestation of Prospective FS 5/7・BAR Other Performance Measures (Financial) 5/7・BAR Working Capital Management 5/8・BAR Goodwill after a Business Combination 5/6・BAR Debt Service Funds 5/5・FAR Notes Issued in Non-Cash Exchange 5/7・FAR Treasury Stock Cost Method 5/5・FAR Stock Options 5/6・FAR Held-to-maturity Securities 5/7・FAR Equity Method 5/5・FAR Investing Activities 5/7・FAR Personal Financial Statements 5/7・FAR NFP Objectives of FS 5/7・FAR Components of FS and Disclosures 5/7
+- サイト: 記事ページ153本に「科目選択+左の論点一覧(常に表示)」を入れ、記事末の他記事一覧を削除(Uchi 12/6指示)。Macのビルドに組み込み済み・公開はUchiのボタン待ち。
