@@ -1,7 +1,7 @@
 name: HSP Instagram daily (9:00 JST)
 on:
   schedule:
-    - cron: "0 0 * * *"   # UTC。日本時間 9:00
+    - cron: "37 23 * * *"   # UTC。日本時間 8:37(0分台はGitHubが混んで数時間遅れるため)
   workflow_dispatch:
     inputs:
       date:

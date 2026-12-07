@@ -10,7 +10,8 @@ account = sys.argv[1]                      # hsp / uscpa
 token = os.environ["IG_TOKEN"]
 repo = os.environ["GITHUB_REPOSITORY"]    # owner/repo
 branch = os.environ.get("BRANCH", "main")
-day = os.environ.get("POST_DATE") or (datetime.datetime.utcnow() + datetime.timedelta(hours=9)).strftime("%Y-%m-%d")
+today_jst = (datetime.datetime.utcnow() + datetime.timedelta(hours=9)).strftime("%Y-%m-%d")
+day = os.environ.get("POST_DATE") or today_jst
 folder = f"images/daily/{day}/{account}"
 
 def call(method, path, **params):
@@ -44,6 +45,13 @@ else:
     me = call("GET", "me", fields="user_id,username")
     uid, uname = me.get("user_id") or me["id"], me.get("username")
 print("account:", uname, "/", day, "/", files)
+
+# 二重投稿防止: 同じ日(日本時間)にすでに投稿があれば何もしない
+recent = call("GET", f"{uid}/media", fields="timestamp", limit="5").get("data", [])
+for m in recent:
+    t = datetime.datetime.strptime(m["timestamp"][:19], "%Y-%m-%dT%H:%M:%S") + datetime.timedelta(hours=9)
+    if t.strftime("%Y-%m-%d") == today_jst and os.environ.get("FORCE") != "1":
+        print(f"今日({today_jst})はすでに投稿済みなので、二重投稿しません"); sys.exit(0)
 
 children = []
 for f in files:
