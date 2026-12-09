@@ -1,4 +1,5 @@
 """images/daily/<今日(JST)>/<account>/ のJPG(最大5枚)をInstagramにカルーセル投稿する。
+reel.mp4 があればリール投稿する(画像より優先)。DRY_RUN=1 なら公開せず準備だけ確認。
 caption.txt があれば本文に使う。画像・本文はこのスクリプトでは作らない。
 トークンは2種類どちらでも動く:
  - Facebookページのトークン(ページにInstagramをつないだもの・無期限) → graph.facebook.com
@@ -30,7 +31,9 @@ def call(method, path, **params):
 if not os.path.isdir(folder):
     print(f"{folder} がないので今日は投稿しません"); sys.exit(0)
 files = sorted(f for f in os.listdir(folder) if f.lower().endswith((".jpg", ".jpeg")))[:5]
-if len(files) < 2:
+reel = os.path.exists(f"{folder}/reel.mp4")   # reel.mp4 があればリールとして投稿(画像より優先)
+if reel: files = ["reel.mp4"]
+elif len(files) < 2:
     sys.exit(f"JPGが{len(files)}枚です(カルーセルは2枚以上)")
 caption = open(f"{folder}/caption.txt", encoding="utf-8").read().strip() if os.path.exists(f"{folder}/caption.txt") else ""
 if caption.count("#") > 5:
@@ -50,18 +53,28 @@ print("account:", uname, "/", day, "/", files)
 recent = call("GET", f"{uid}/media", fields="timestamp", limit="5").get("data", [])
 for m in recent:
     t = datetime.datetime.strptime(m["timestamp"][:19], "%Y-%m-%dT%H:%M:%S") + datetime.timedelta(hours=9)
-    if t.strftime("%Y-%m-%d") == today_jst and os.environ.get("FORCE") != "1":
+    if t.strftime("%Y-%m-%d") == today_jst and os.environ.get("FORCE") != "1" and os.environ.get("DRY_RUN") != "1":
         print(f"今日({today_jst})はすでに投稿済みなので、二重投稿しません"); sys.exit(0)
 
-children = []
-for f in files:
+def raw(f):
+    return f"https://raw.githubusercontent.com/{repo}/{branch}/{urllib.parse.quote(folder + '/' + f)}"
+
+if reel:
+    parent = call("POST", f"{uid}/media", media_type="REELS", video_url=raw("reel.mp4"), caption=caption, share_to_feed="true")["id"]
+    children = None
+else:
+    children = []
+for f in (files if children is not None else []):
     url = f"https://raw.githubusercontent.com/{repo}/{branch}/{urllib.parse.quote(folder + '/' + f)}"
     children.append(call("POST", f"{uid}/media", image_url=url, is_carousel_item="true")["id"])
-parent = call("POST", f"{uid}/media", media_type="CAROUSEL", children=",".join(children), caption=caption)["id"]
-for _ in range(30):
+if children is not None:
+    parent = call("POST", f"{uid}/media", media_type="CAROUSEL", children=",".join(children), caption=caption)["id"]
+for _ in range(60):
     st = call("GET", parent, fields="status_code").get("status_code")
     if st == "FINISHED": break
     if st == "ERROR": sys.exit("Instagram側の処理でエラー")
     time.sleep(10)
+if os.environ.get("DRY_RUN") == "1":
+    print("テストのみ: Instagram側の準備OK。公開はしません"); sys.exit(0)
 res = call("POST", f"{uid}/media_publish", creation_id=parent)
 print("投稿完了 media_id:", res.get("id"))
