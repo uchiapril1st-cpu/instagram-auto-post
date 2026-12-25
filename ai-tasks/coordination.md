@@ -35,13 +35,13 @@ Metaはこの翌日以降だけを担当。Claudeが足したらここを更新�
 | アカウント | Claude予約済みの最終日 |
 |---|---|
 | X @ParaphraseToeic(言い換え) | 12/31(毎日12:00) |
-| X @similar_words_(そっくり) | 12/31(毎日12:00) |
-| X @before_uscpa(USCPA) | 12/31(毎日7:30) |
+| X @similar_words_(そっくり) | 補充停止(12/25 Uchi: アカウントと予約済みは残す、新規なし) |
+| X @before_uscpa(USCPA) | 停止(12/25 Uchi本人が削除予定) |
 | X @sensai_eikaiwa(繊細さん) | 削除済み(12/25 Uchiが削除。点検・補充の対象外。新しく立ち上げ予定) |
-| X @daily_part1(Part1) | 12/31(12/6 画面で確認: 最後は12/31 21:00) |
+| X @daily_part1(Part1) | 削除済み(12/25) |
 | Instagram toeic_paraphrase(言い換え) | 12/31 20:00 |
 | YouTube Before USCPA | 12/31 |
-| YouTube 毎日TOEIC Part1 ショート | 12/16 12:00(12/31分まで動画は作成済み。Claudeが毎晩追加する。Metaは入れない) |
+| YouTube 毎日TOEIC Part1 ショート | 新規投稿停止(12/25 Uchi「動画だけ残す」) |
 | TikTok @toeic_iikae_sokkuri | 12/23(残り12/31分は作成済み。30件上限のためClaudeが空き次第追加。Metaは入れない) |
 | YouTube 繊細さん @sensai_ikiyasusa | 12/12(別スレッドが12/31まで作成中) |
 
